@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aisha Amangeldi</title>
+</head>
+<body>
+<noscript>hiik</noscript>
+<script>
+  let chooselevel = prompt("Level: Easy/Middle/Hard");
+let dipo;
+if(chooselevel === "Easy") {
+    level = 100;
+    dipo = "1-100";
+    levelattempts = 10;
+} else if (chooselevel === "Middle") {
+    level = 1000;
+    dipo ="1-1000";
+    levelattempts = 15;
+} else if (chooselevel === "Hard") {
+    level = 10000;
+    dipo ="1-10000";
+    levelattempts = 20;
+} else {
+    alert("You stupid");
+    level = 10;
+    dipo = "1-10";
+    levelattempts = 5;
+}
+
+let secret = Math.floor(Math.random()* level) + 1;
+let attempts = 0;
+
+let history = [];
+
+for(;;) {
+
+let input = +prompt("Input num: "+ dipo);
+attempts++;
+if(attempts === levelattempts) {
+    alert("You lose, 10 == 10 ," + "This is Number: " + secret);
+    break;
+}
+history.push(input);
+console.log("History: " + history.join(", "));
+if(input < secret) {
+    alert("Мало");
+}
+else if (input>secret) {
+    alert("Много");
+}
+else if (input == secret) {
+    alert("Окак");
+    alert("Ты угадал за " + attempts + " попыток!");
+    break;
+}
+
+if (input === 0) {
+    break;
+}
+};
+
+    
+
+</script>    
+<button id ="colorbtn"> Сменить цвет </button>
+</body>
+</html>
